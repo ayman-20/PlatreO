@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <title>Historique des Factures - Omar Plâtre</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="script.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <h1>📊 Historique des Factures</h1>
+        <p>Omar Plâtre - Gestion et suivi des ventes</p>
+      </div>
+    </header>
+
+    <nav style="background: rgba(255,255,255,0.95); padding: 1rem 0; margin-bottom: 2rem;">
+      <div class="container" style="display: flex; justify-content: center; gap: 1rem;">
+        <a href="/" style="padding: 0.75rem 1.5rem; background: #6c757d; color: white; text-decoration: none; border-radius: 8px; font-weight: 600; transition: all 0.3s ease;">🏠 Nouvelle Facture</a>
+        <a href="/page2.html" aria-current="page" style="padding: 0.75rem 1.5rem; background: #667eea; color: white; text-decoration: none; border-radius: 8px; font-weight: 600;">📊 Historique</a>
+      </div>
+    </nav>
+
+    <main class="container">
+      <div class="invoice-form" style="grid-column: 1 / -1; max-width: none;">
+        <div class="form-header">
+          <h2>Statistiques et Historique</h2>
+        </div>
+
+        <div class="stats-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+          <div class="stat-card" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 1.5rem; border-radius: 10px; text-align: center;">
+            <h3 style="margin-bottom: 0.5rem; font-size: 2rem;">0</h3>
+            <p>Factures ce mois</p>
+          </div>
+          <div class="stat-card" style="background: linear-gradient(135deg, #27ae60, #2ecc71); color: white; padding: 1.5rem; border-radius: 10px; text-align: center;">
+            <h3 style="margin-bottom: 0.5rem; font-size: 2rem;">0.00 DH</h3>
+            <p>Chiffre d'affaires</p>
+          </div>
+          <div class="stat-card" style="background: linear-gradient(135deg, #f39c12, #e67e22); color: white; padding: 1.5rem; border-radius: 10px; text-align: center;">
+            <h3 style="margin-bottom: 0.5rem; font-size: 2rem;">0.00 DH</h3>
+            <p>TVA collectée</p>
+          </div>
+          <div class="stat-card" style="background: linear-gradient(135deg, #e74c3c, #c0392b); color: white; padding: 1.5rem; border-radius: 10px; text-align: center;">
+            <h3 style="margin-bottom: 0.5rem; font-size: 2rem;">0</h3>
+            <p>Clients actifs</p>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <h3>Recherche et Filtres</h3>
+        </div>
+
+        <div class="filters" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem; padding: 1.5rem; background: #f8f9fa; border-radius: 10px;">
+          <div class="field-group">
+            <label>Rechercher:</label>
+            <input type="text" placeholder="N° facture, client..." style="padding: 0.75rem; border: 2px solid #e9ecef; border-radius: 8px;">
+          </div>
+          <div class="field-group">
+            <label>Date début:</label>
+            <input type="date" style="padding: 0.75rem; border: 2px solid #e9ecef; border-radius: 8px;">
+          </div>
+          <div class="field-group">
+            <label>Date fin:</label>
+            <input type="date" style="padding: 0.75rem; border: 2px solid #e9ecef; border-radius: 8px;">
+          </div>
+          <div class="field-group">
+            <label>Statut:</label>
+            <select style="padding: 0.75rem; border: 2px solid #e9ecef; border-radius: 8px;">
+              <option>Tous</option>
+              <option>Payée</option>
+              <option>En attente</option>
+              <option>Annulée</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="invoices-table" style="border: 2px solid #e9ecef; border-radius: 10px; overflow: hidden;">
+          <div style="display: grid; grid-template-columns: 1fr 2fr 1.5fr 1fr 1fr 1fr; background: #34495e; color: white; font-weight: 600; padding: 1rem; gap: 1rem;">
+            <div>N° Facture</div>
+            <div>Client</div>
+            <div>Date</div>
+            <div>Montant TTC</div>
+            <div>Statut</div>
+            <div>Actions</div>
+          </div>
+          
+          <div id="invoices-list" style="min-height: 200px; display: flex; align-items: center; justify-content: center; color: #6c757d; font-style: italic;">
+            Aucune facture enregistrée pour le moment.<br>
+            <a href="/" style="color: #667eea; text-decoration: none; font-weight: 600;">Créer votre première facture →</a>
+          </div>
+        </div>
+
+        <div class="actions" style="margin-top: 2rem;">
+          <button type="button" class="btn-secondary" onclick="exportData()">📊 Exporter Excel</button>
+          <button type="button" class="btn-secondary" onclick="printReport()">🖨️ Imprimer Rapport</button>
+          <button type="button" class="btn-primary" onclick="location.href='/'">➕ Nouvelle Facture</button>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p>&copy; 2025 Omar Plâtre - Système de facturation</p>
+      </div>
+    </footer>
+
+    <script>
+      function exportData() {
+        alert('Fonctionnalité d\'export en cours de développement.\nBientôt disponible pour exporter vos données vers Excel.');
+      }
+
+      function printReport() {
+        alert('Fonctionnalité d\'impression de rapport en cours de développement.\nBientôt disponible pour imprimer vos statistiques.');
+      }
+
+      // Simuler quelques données pour la démonstration
+      document.addEventListener('DOMContentLoaded', function() {
+        // Cette fonction pourrait être étendue pour charger les vraies données depuis une base de données
+        console.log('Page historique chargée - Prête pour l\'intégration avec une base de données');
+      });
+    </script>
+  </body>
+</html>

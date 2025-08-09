@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <title>Calculateur de Factures - Omar Plâtre</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="script.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <h1>🏗️ Calculateur de Factures</h1>
+        <p>Omar Plâtre - Maroc</p>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="invoice-form">
+        <div class="form-header">
+          <h2>Nouvelle Facture</h2>
+          <div class="invoice-info">
+            <div class="info-group">
+              <label for="invoice-number">N° Facture:</label>
+              <input type="text" id="invoice-number" value="FAC-001" />
+            </div>
+            <div class="info-group">
+              <label for="invoice-date">Date:</label>
+              <input type="date" id="invoice-date" />
+            </div>
+          </div>
+        </div>
+
+        <div class="client-info">
+          <h3>Informations Client</h3>
+          <div class="client-fields">
+            <div class="field-group">
+              <label for="client-name">Nom du Client:</label>
+              <input type="text" id="client-name" placeholder="Nom complet" />
+            </div>
+            <div class="field-group">
+              <label for="client-address">Adresse:</label>
+              <input type="text" id="client-address" placeholder="Adresse complète" />
+            </div>
+            <div class="field-group">
+              <label for="client-phone">Téléphone:</label>
+              <input type="tel" id="client-phone" placeholder="+212 6XX XXX XXX" />
+            </div>
+          </div>
+        </div>
+
+        <div class="products-section">
+          <div class="section-header">
+            <h3>Articles</h3>
+            <button type="button" id="add-product" class="btn-add">+ Ajouter Article</button>
+          </div>
+          
+          <div class="products-table">
+            <div class="table-header">
+              <div>Désignation</div>
+              <div>Quantité</div>
+              <div>Prix Unitaire (DH)</div>
+              <div>TVA</div>
+              <div>Total HT (DH)</div>
+              <div>Actions</div>
+            </div>
+            <div id="products-list">
+              <!-- Les produits seront ajoutés ici dynamiquement -->
+            </div>
+          </div>
+        </div>
+
+        <div class="totals-section">
+          <div class="totals-grid">
+            <div class="total-row">
+              <span>Total HT:</span>
+              <span id="total-ht">0.00 DH</span>
+            </div>
+            <div class="total-row">
+              <span>TVA (20%):</span>
+              <span id="total-tva-20">0.00 DH</span>
+            </div>
+            <div class="total-row">
+              <span>TVA (0%):</span>
+              <span id="total-tva-0">0.00 DH</span>
+            </div>
+            <div class="total-row total-final">
+              <span>Total TTC:</span>
+              <span id="total-ttc">0.00 DH</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="generate-pdf" class="btn-primary">📄 Générer PDF</button>
+          <button type="button" id="print-invoice" class="btn-secondary">🖨️ Imprimer</button>
+          <button type="button" id="reset-form" class="btn-secondary">🔄 Nouvelle Facture</button>
+        </div>
+      </div>
+
+      <div class="invoice-preview" id="invoice-preview">
+        <div class="preview-header">
+          <h2>Aperçu de la Facture</h2>
+        </div>
+        <div class="preview-content" id="preview-content">
+          <!-- L'aperçu sera généré ici -->
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p>&copy; 2025 Omar Plâtre - Système de facturation</p>
+      </div>
+    </footer>
+  </body>
+</html>
